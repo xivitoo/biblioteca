@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="content-language" content="es-ES" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Biblioteca by XivIoT – Organiza tu colección de libros</title>
+    <meta
+      name="description"
+      content="Cataloga tu biblioteca personal, escanea códigos ISBN con la cámara, controla tus préstamos y consulta tus libros 100% offline con Biblioteca by XivIoT."
+    />
+    <meta
+      name="keywords"
+      content="biblioteca personal, catalogo de libros, escaner ISBN, control de prestamos de libros, PWA libros offline, Open Library, Biblioteca by XivIoT"
+    />
+    <meta name="author" content="XivIoT" />
+    <meta name="publisher" content="XivIoT" />
+    <meta name="creator" content="XivIoT" />
+    <meta name="application-name" content="Biblioteca by XivIoT" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Geo & Hreflang -->
+    <meta name="geo.region" content="ES" />
+    <meta name="geo.placename" content="España" />
+    <link rel="canonical" href="https://xiviot.github.io/biblioteca/" />
+    <link rel="alternate" hreflang="es-ES" href="https://xiviot.github.io/biblioteca/" />
+    <link rel="alternate" hreflang="x-default" href="https://xiviot.github.io/biblioteca/" />
+
+    <!-- PWA & Apple Safari -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Biblioteca by XivIoT" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Biblioteca by XivIoT" />
+    <meta property="og:title" content="Biblioteca by XivIoT – Organiza tu colección de libros" />
+    <meta
+      property="og:description"
+      content="Cataloga tu biblioteca personal, escanea códigos ISBN con la cámara, controla tus préstamos y consulta tus libros 100% offline con Biblioteca by XivIoT."
+    />
+    <meta property="og:url" content="https://xiviot.github.io/biblioteca/" />
+    <meta property="og:image" content="./og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de Biblioteca by XivIoT" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Biblioteca by XivIoT – Organiza tu colección de libros" />
+    <meta
+      name="twitter:description"
+      content="Cataloga tu biblioteca personal, escanea códigos ISBN con la cámara, controla tus préstamos y consulta tus libros 100% offline con Biblioteca by XivIoT."
+    />
+    <meta name="twitter:image" content="./og-image.png" />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme initialization before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('biblioteca_xiviot_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Schema.org JSON-LD (@graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://xiviot.github.io/biblioteca/#organization",
+            "name": "XivIoT",
+            "url": "https://xiviot.github.io/biblioteca/",
+            "logo": "./pwa-512x512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://xiviot.github.io/biblioteca/#website",
+            "url": "https://xiviot.github.io/biblioteca/",
+            "name": "Biblioteca by XivIoT",
+            "inLanguage": "es-ES",
+            "publisher": {
+              "@id": "https://xiviot.github.io/biblioteca/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://xiviot.github.io/biblioteca/#webapp",
+            "name": "Biblioteca by XivIoT",
+            "url": "https://xiviot.github.io/biblioteca/",
+            "description": "Aplicación web progresiva minimalista para catalogar tu colección personal de libros, escanear códigos ISBN con la cámara, registrar préstamos y consultar tu biblioteca 100% sin conexión.",
+            "applicationCategory": "LifestyleApplication",
+            "applicationSubCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript, IndexedDB",
+            "inLanguage": "es-ES",
+            "creator": {
+              "@id": "https://xiviot.github.io/biblioteca/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Cómo catalogar libros en Biblioteca by XivIoT",
+            "description": "Añade ejemplares a tu biblioteca personal escaneando el código ISBN o buscando por título en Open Library.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Abre la pestaña Añadir",
+                "text": "Selecciona Añadir en la barra de navegación para abrir el escáner de cámara o el buscador."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Escanea el código de barras ISBN",
+                "text": "Apunta con la cámara al código de barras trasero del libro (ISBN-13 o ISBN-10) o introdúcelo manualmente."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Guarda en tu biblioteca offline",
+                "text": "Los metadatos y la portada se descargan desde Open Library y quedan almacenados localmente en IndexedDB para uso sin conexión."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo funciona el escáner ISBN con cámara en Biblioteca by XivIoT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Utiliza la cámara trasera de tu dispositivo mediante la API nativa BarcodeDetector y respaldo automático con ZXing, lo que permite leer códigos ISBN-13 e ISBN-10 directamente desde el navegador en iOS Safari, Android Chrome y escritorio."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo consultar mis libros y portadas sin conexión a internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Toda la colección, valoraciones, notas personales, préstamos y las imágenes de portada se guardan en IndexedDB junto con el Service Worker de la PWA para funcionar al 100% sin cobertura."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo controlo los libros prestados?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dentro de la ficha de cada libro puedes registrar a quién se lo prestaste y la fecha del préstamo. La pestaña Préstamos agrupa todos los ejemplares cedidos mostrando los días transcurridos y permite marcar la devolución en un toque."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#fafafa] text-neutral-900 antialiased dark:bg-[#0f0f0f] dark:text-neutral-100">
+    <div id="root">
+      <main class="mx-auto max-w-3xl px-6 py-16">
+        <header>
+          <h1>Biblioteca by XivIoT</h1>
+          <p>
+            Organiza y cataloga tu colección personal de libros 100% offline. Escanea códigos ISBN con la cámara,
+            consulta fichas de Open Library, valora tus lecturas y controla tus préstamos.
+          </p>
+        </header>
+        <section>
+          <h2>Características principales</h2>
+          <ul>
+            <li>Escáner ISBN-13 e ISBN-10 con cámara trasera y búsqueda abierta en Open Library sin API Key.</li>
+            <li>Almacenamiento completo en IndexedDB incluyendo portadas y búsqueda instantánea sin conexión.</li>
+            <li>Control de estados de lectura (Pendiente, Leyendo, Leído), puntuación y registro de préstamos.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

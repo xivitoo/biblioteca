@@ -1,0 +1,6 @@
+{
+  "name": "Biblioteca by XivIoT",
+  "description": "Organiza y cataloga tu colección personal de libros, escanea códigos ISBN y controla tus préstamos 100% offline con Biblioteca by XivIoT.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
