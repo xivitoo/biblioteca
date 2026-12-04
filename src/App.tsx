@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowLeftRight,
   BookMarked,
   Library,
@@ -81,24 +82,34 @@ export default function App() {
     <div className="min-h-screen bg-[#fafafa] text-neutral-900 dark:bg-[#0f0f0f] dark:text-neutral-100 lg:flex">
       {/* Mobile Compact Header */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-neutral-200 bg-[#fafafa]/90 px-3 backdrop-blur-md dark:border-neutral-800 dark:bg-[#0f0f0f]/90 lg:hidden">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <img
             src={LOGO_SRC}
             alt="Logotipo Biblioteca by XivIoT"
             className="h-8 w-8 shrink-0 rounded-lg border border-neutral-200 object-cover dark:border-neutral-800"
           />
-          <span className="truncate text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          <span className="min-w-0 truncate text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
             Biblioteca by XivIoT
           </span>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
+          <a
+            href="https://xivitoo.github.io/"
+            aria-label="Volver a la Suite"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-neutral-200 bg-white px-2.5 text-[11px] font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+            <span>Volver a la Suite</span>
+          </a>
+
           <span
-            className="inline-flex items-center gap-1 px-2 font-mono text-[11px] font-medium text-neutral-600 dark:text-neutral-400"
+            className="inline-flex items-center gap-1 px-1.5 font-mono text-[11px] font-medium text-neutral-600 dark:text-neutral-400"
             aria-label={isOnline ? 'Conexión Online' : 'Modo Offline'}
+            title={isOnline ? 'Online' : 'Offline'}
           >
             {isOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />}
-            <span>{isOnline ? 'Online' : 'Offline'}</span>
+            <span className="hidden sm:inline">{isOnline ? 'Online' : 'Offline'}</span>
           </span>
 
           <PWAInstallButton compact />
@@ -107,7 +118,7 @@ export default function App() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800"
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -115,35 +126,47 @@ export default function App() {
       </header>
 
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-neutral-200 lg:bg-white lg:p-5 dark:lg:border-neutral-800 dark:lg:bg-neutral-950">
-        <div className="space-y-6 overflow-y-auto pr-1">
-          {/* Brand */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-3">
-              <img
-                src={LOGO_SRC}
-                alt="Logotipo Biblioteca by XivIoT"
-                className="h-10 w-10 shrink-0 rounded-xl border border-neutral-200 object-cover dark:border-neutral-800"
-              />
-              <div className="min-w-0">
-                <span className="block truncate text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-80 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-neutral-200 lg:bg-white lg:p-5 dark:lg:border-neutral-800 dark:lg:bg-neutral-950">
+        <div className="space-y-5 overflow-y-auto pr-1">
+          {/* Brand + Back to Suite Header */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <img
+                  src={LOGO_SRC}
+                  alt="Logotipo Biblioteca by XivIoT"
+                  className="h-9 w-9 shrink-0 rounded-xl border border-neutral-200 object-cover dark:border-neutral-800"
+                />
+                <span className="min-w-0 truncate text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
                   Biblioteca by XivIoT
                 </span>
-                <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                  {isOnline ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3 text-amber-600 dark:text-amber-400" />}
-                  <span>{isOnline ? 'Online' : 'Offline'}</span>
-                </span>
               </div>
+
+              <a
+                href="https://xivitoo.github.io/"
+                aria-label="Volver a la Suite"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-neutral-200 bg-neutral-50 px-3 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                <span>Volver a la Suite</span>
+              </a>
             </div>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-neutral-200 text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            <div className="flex items-center justify-between gap-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-900">
+              <span className="flex items-center gap-1.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                {isOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />}
+                <span>{isOnline ? 'Online' : 'Offline'}</span>
+              </span>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-neutral-200 text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           {/* Primary 3-Tab Navigation */}
